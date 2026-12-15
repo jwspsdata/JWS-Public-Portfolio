@@ -130,6 +130,28 @@ Deployment artifacts and evidence for a **Time Series Forecast AI Copilot** depl
 
 **Stack:** AWS EC2, Docker, Docker Compose, Nginx, Let's Encrypt, Streamlit, LangGraph, XGBoost, streamlit-authenticator
 
+### 7) CMDB Validator: Where AI Beats Rules on CMDB Data Quality
+
+[CMDB-Validator/](CMDB-Validator/)
+
+A weekend build that checks a synthetic, ServiceNow-shaped configuration management database (CMDB) against data-quality rules, proposes fixes for the owning team to approve, and tests where AI earns its place against the strongest tuned non-AI method. All data is synthetic.
+
+**Live demo (approval page, synthetic data):** [cmdb-validator.streamlit.app](https://cmdb-validator.streamlit.app/)
+
+#### Project Summary
+
+[PUBLIC_README.md](CMDB-Validator/PUBLIC_README.md)
+
+**Highlights:**
+- Rules first; three narrow AI steps (duplicate records, dependencies implied in ticket text, vendor names), each kept or switched off by a rule fixed before the test data was opened
+- AI beat the best non-AI method all three times: duplicates F1 0.978 vs 0.398, relationships 0.871 vs 0.790, vendor names 58 of 58 vs 4 of 58
+- 0 of 59 planted prompt injections changed an AI answer, but a non-AI name-matching rule followed them, which is why a person approves every fix
+- Human in the loop: fixes routed to the owning team, the proposer cannot approve, one writer, append-only audit trail
+- Read-only MCP server with a persona-based scope for an analyst's AI assistant; on-behalf-of access designed, not built
+- 293 automated tests; CI with security lint rules, a dependency vulnerability audit and a secrets scan
+
+**Stack:** Python (uv), Pydantic, Anthropic Python SDK, MCP Python SDK, rapidfuzz, pandas, Streamlit, pytest, GitHub Actions
+
 ---
 
 ## What This Portfolio Demonstrates
